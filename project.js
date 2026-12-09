@@ -23,12 +23,15 @@ fetch('projects.json').then(r=>r.json()).then(all=>{
  const p=all.find(x=>x.id===new URLSearchParams(location.search).get('p'));
  if(!p){$('#h').textContent='Project not found';const a=mk('a','See all projects');a.href='index.html#projects';$('#sum').append(a);return}
  document.title=p.title+' | Aditya S Uranakar';$('#h').textContent=p.title;$('#meta').textContent=p.date;$('#sum').textContent=p.desc;
- p.tags.forEach(t=>$('#tg').append(mk('span',t)));if(p.next)$('#sum').after(mk('div',p.next,'next'));
+ (p.tags||[]).forEach(t=>$('#tg').append(mk('span',t)));if(p.next)$('#sum').after(mk('div',p.next,'next'));
  if(p.videos&&p.videos.length){const s=sec('demo');p.videos.forEach(u=>{const v=vid(u);if(v)s.append(v)})}
  if(p.how){const s=sec('how-it-works'),o=mk('ol');p.how.forEach(t=>o.append(mk('li',t)));s.append(o)}
  if(p.parts){const s=sec('parts'),u=mk('ul');u.style.paddingLeft='20px';p.parts.forEach(t=>u.append(mk('li',t)));s.append(u,mk('p','Reference parts list, written from the project description.','mute'))}
- {const s=sec('circuit'),d=mk('div','','dg');d.innerHTML=diagram(p.d);s.append(d,mk('p',p.note,'mute'))}
- {const s=sec('code'),r=mk('div','','row'),c=mk('button','Copy','btn'),dl=mk('button','Download '+p.file,'btn');c.type=dl.type='button';
+ if(p.d&&p.d.parts&&p.d.parts.length){const s=sec('circuit'),d=mk('div','','dg');d.innerHTML=diagram(p.d);s.append(d,mk('p',p.note,'mute'))}
+ if(p.wokwi){const m=String(p.wokwi).match(/(\d{6,})/);if(m){const s=sec('simulator'),url='https://wokwi.com/projects/'+m[1],b=mk('button','Load interactive simulation','btn'),r=mk('div','','row');b.type='button';
+  b.onclick=()=>{const f=mk('iframe','','sim');f.src=url;f.title='Wokwi simulation';f.loading='lazy';b.replaceWith(f)};
+  const a=mk('a','Open in Wokwi');a.href=url;a.target='_blank';a.rel='noopener';r.append(b,a);s.append(r,mk('p','Runs in your browser. Press the green play button inside the simulator.','mute'))}}
+ if(p.code){const s=sec('code'),r=mk('div','','row'),c=mk('button','Copy','btn'),dl=mk('button','Download '+p.file,'btn');c.type=dl.type='button';
   c.onclick=async()=>{try{await navigator.clipboard.writeText(p.code);c.textContent='Copied'}catch(e){c.textContent='Copy failed'}setTimeout(()=>c.textContent='Copy',2000)};
   dl.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p.code],{type:'text/plain'}));a.download=p.file;a.click();URL.revokeObjectURL(a.href)};
   const pre=mk('pre'),code=mk('code');code.textContent=p.code;pre.append(code);r.append(c,dl);s.append(r,pre,mk('p','Reference code written from the project description, not my original sketch.','mute'))}

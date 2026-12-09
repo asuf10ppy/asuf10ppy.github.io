@@ -1,5 +1,93 @@
 [
   {
+    "id": "laser-tag",
+    "title": "Laser Tag Game (IIITB Synergy 2026)",
+    "date": "Synergy 2026",
+    "desc": "A laser tag game built for the IIITB Synergy 2026 laser tag event, organised by the Eclipse club. ESP32 guns built inside water-gun shells carry a laser, and a target board made from a 5x4 grid of LDRs detects the hits. Five hits is a kill and that player is out. The hardest part was the soldering: no shorts, a neat finish, and wiring that lasted through the whole event.",
+    "tags": [
+      "ESP32",
+      "LDR grid",
+      "laser"
+    ],
+    "how": [
+      "Each gun is an ESP32 built inside a water-gun shell, with a laser on the front.",
+      "The target board is a 5x4 grid of LDRs. Laser light on an LDR counts as a hit.",
+      "The target only reports hit or no hit, and the game logic counts the hits for each player.",
+      "Five hits is a kill, and that player is out. My seniors helped with the build."
+    ],
+    "videos": [],
+    "links": [],
+    "wokwi": "",
+    "parts": [
+      "ESP32 boards",
+      "Laser modules",
+      "LDRs (5x4 grid)",
+      "Water-gun shells for the housings"
+    ]
+  },
+  {
+    "id": "custom-os",
+    "title": "Custom Debian-Based OS",
+    "date": "In progress",
+    "desc": "A personal operating system built from Debian with debootstrap, in the spirit of Kali but customised. It boots from my own ISO and GRUB setup, runs live from a pendrive, and installs from that same pendrive. The desktop is Hyprland, chosen because it is driven by plain config files. I am building it to learn how a Linux system is assembled, from root filesystem to bootloader, with security tooling in mind.",
+    "tags": [
+      "Linux",
+      "Debian",
+      "debootstrap",
+      "Hyprland",
+      "GRUB"
+    ],
+    "how": [
+      "Build a Debian root filesystem by hand with debootstrap.",
+      "Add the kernel, the Hyprland desktop and my own configuration.",
+      "Package it as a bootable ISO with my own GRUB setup.",
+      "Run it live from a pendrive, or install it from that same pendrive."
+    ],
+    "videos": [],
+    "links": [],
+    "wokwi": "",
+    "next": "In progress: the live boot and install-from-pendrive flow."
+  },
+  {
+    "id": "youtube-audio",
+    "title": "YouTube Audio-Only Extension",
+    "date": "Nov 2026",
+    "desc": "A Chrome extension that turns YouTube music videos into audio-only listening. A toggle works per tab. On songs it hides the video and shows a background image instead, and song thumbnails across YouTube get the same image with the title on top. Any video with music, songs, mashup or audio in its title counts as a song.",
+    "tags": [
+      "Chrome extension",
+      "JavaScript"
+    ],
+    "how": [
+      "A toggle switches audio-only mode on for the current tab only.",
+      "A video counts as a song if its title contains music, songs, mashup or audio.",
+      "For songs, the video is hidden and a background image shows in its place.",
+      "Song thumbnails on the home page, search, sidebar and playlists are swapped for the same image, with the full title as text."
+    ],
+    "videos": [],
+    "links": [],
+    "wokwi": ""
+  },
+  {
+    "id": "pdf-exam",
+    "title": "PDF Exam-Mode Extension",
+    "date": "Nov 2026",
+    "desc": "A Chrome extension that turns a PDF of questions into an exam. With one toggle, multiple-choice questions get clickable options that say right or wrong when the answers are known, and short-answer questions show only the question until you press the answer button. A second PDF can supply the answers. It stores nothing: whatever it creates is deleted when the tab closes.",
+    "tags": [
+      "Chrome extension",
+      "PDF",
+      "JavaScript"
+    ],
+    "how": [
+      "Open a question PDF and switch on the exam view.",
+      "MCQs become clickable options, and your pick is marked correct or not when answers are available.",
+      "Short-answer questions show only the question until you press the answer button.",
+      "A second PDF can hold the answers, and everything is cleared when the tab closes."
+    ],
+    "videos": [],
+    "links": [],
+    "wokwi": ""
+  },
+  {
     "id": "lyrics",
     "title": "Live Lyrics Display (ESP8266)",
     "date": "Sep 2026 to now",
@@ -80,7 +168,8 @@
       "Jumper wires"
     ],
     "videos": [],
-    "links": []
+    "links": [],
+    "wokwi": ""
   },
   {
     "id": "smart-room",
@@ -214,7 +303,8 @@
       "Enclosure"
     ],
     "videos": [],
-    "links": []
+    "links": [],
+    "wokwi": ""
   },
   {
     "id": "solar",
@@ -358,7 +448,8 @@
       "5V supply for the servos"
     ],
     "videos": [],
-    "links": []
+    "links": [],
+    "wokwi": ""
   },
   {
     "id": "irrigation",
@@ -464,7 +555,8 @@
       "Water pump and its supply"
     ],
     "videos": [],
-    "links": []
+    "links": [],
+    "wokwi": ""
   },
   {
     "id": "blind-stick",
@@ -594,6 +686,7 @@
       "Battery pack"
     ],
     "videos": [],
-    "links": []
+    "links": [],
+    "wokwi": ""
   }
 ]

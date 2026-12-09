@@ -46,3 +46,15 @@ Upload: `index.html`, `project.html`, `ecell.html`, `genesys.html`, `cicada.html
 **Auto resume:** editing `skills.json`, `projects.json`, `clubs.json` or `certs.json` (including from the admin panel) rebuilds `resume.pdf` within a minute or two. Static parts (contact line, summary, education, languages) are at the top of `scripts/build_resume.py`.
 
 **Contact form:** it sends through FormSubmit. The first message you receive asks you to confirm your email address once; click that link, and later messages arrive normally. Send yourself a test message first.
+
+## Round 4: project editor and Wokwi (new)
+
+Upload: `admin.js`, `project.js`, `project.html`, `projects.json`, `scripts/build_resume.py` (all replaced).
+
+**Edit projects:** `sudo adminlogin` > Projects tab. Pick a project or press New project, fill in the fields, press Save project. Videos and Wokwi go in their own fields.
+
+**Wokwi:** build and run your circuit on wokwi.com, press Share or copy the project URL (it looks like `https://wokwi.com/projects/123456789012345678`), and paste it in the project's Wokwi field. The project page then shows a "Load interactive simulation" button. Your Wokwi project must be public or unlisted-by-link to load.
+
+## Round 5: four new projects
+
+Upload: `projects.json`, `project.js`, `scripts/build_resume.py`, `sitemap.xml`, `resume.pdf` (all replaced). New projects: Laser Tag Game, Custom Debian-Based OS (in progress), YouTube Audio-Only Extension, PDF Exam-Mode Extension. They have no circuit diagram or code section yet; add videos, repo links, photos, parts and code from the admin Projects tab (`sudo adminlogin`). The resume now uses the first two sentences of each project description to stay on one page.
