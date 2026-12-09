@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T13:09:26+00:00",
+  "updated": "2026-12-09T10:10:50+00:00",
   "leetcode": {
     "solved": 179,
     "easy": 150,
@@ -18,6 +18,11 @@
     "badges": null
   },
   "youtube": [
+    {
+      "id": "nSXZJipLpvY",
+      "title": "I Built a Laser Tag Game with ESP32 and LDRs | IIITB Synergy 2026",
+      "published": "2026-12-08"
+    },
     {
       "id": "6KNZq05jD20",
       "title": "Built a Live Lyrics Display with an ESP8266",
